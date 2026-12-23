@@ -119,3 +119,22 @@ Designed to provide alternate control mechanisms for individuals with limited mo
 [LinkedIn](https://www.linkedin.com/in/dev-balaji) • [GitHub](https://github.com/iblamedev) • [Portfolio](https://devsky.space)
 
 </div>
+
+
+---
+
+## TouchDesigner OSC In CHOP Recipe
+
+ZeroTouch streams all hand & two-hand telemetry over UDP port **9000** (`127.0.0.1`).
+
+1. Drop an **OSC In CHOP** into your TouchDesigner network:
+   - **Protocol:** `UDP`
+   - **Network Port:** `9000`
+   - **Active:** `On`
+2. Available OSC addresses:
+   - `/zerotouch/hand_count` (`int`)
+   - `/zerotouch/hand/{0|1}/id`, `confidence`, `hand_size`, `pinch_strength`, `gesture` (`0=TRACK, 1=OPEN, 2=FIST, 3=POINT, 4=PEACE, 5=PINCH`)
+   - `/zerotouch/hand/{0|1}/index`, `palm`, `pinch`, `fist`, `open_palm`, `speed`
+   - `/zerotouch/hand/{0|1}/lm/{0..20}` (`x, y, z` for all 21 landmarks)
+   - `/zerotouch/two_hands/present`, `distance`, `angle`, `portal` (`8` floats: normalized quad corners)
+3. Connect a **Select CHOP** (e.g. `*/pinch_strength` or `*/lm/*`) into a **Math CHOP** or **GLSL / Particle / Geometry COMP** for real-time instancing.
